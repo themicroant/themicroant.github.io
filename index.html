@@ -137,6 +137,17 @@
         color: var(--accent);
       }
 
+      /* Deploys stamp a version on the card as data-version; cards without one show nothing. */
+      .demo-card h2[data-version]::after {
+        content: attr(data-version);
+        margin-left: 0.6em;
+        font-size: 0.65rem;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        text-transform: none;
+        color: var(--accent-dim);
+      }
+
       .demo-card p {
         margin: 0;
         font-size: 0.78rem;

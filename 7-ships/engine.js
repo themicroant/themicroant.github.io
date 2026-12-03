@@ -394,7 +394,7 @@ function createGame(opts) {
         const p = {
             seat, name: NAMES[seat], controller, hull, profile, col: 0, lane: laneOrder[seat], furthestCol: 0,
             hp: 0, crew: C.BASE_CREW + hull.crewBonus, res,
-            // Earth's archives: every ship leaves owning all seven L1 blueprints (§6b); installing still costs steel.
+            // Earth's archives: every ship leaves owning all seven L1 factory cards (§6b); installing still costs steel.
             owned: GD.TECH_CARDS.filter((t) => t.level === 1).map((t) => t.id), installed: [hull.startTech], artifacts: [],
             tokens: { physics: 0, biology: 0, engineering: 0 }, bounties: [], contacted: [], pacts: [], completedPacts: 0,
             rescues: 0, adriftUntil: 0, raidsMade: 0, betrayals: 0, traitor: false, karrakMarked: false,
@@ -690,7 +690,7 @@ function grantTech(game, seat, t, source) {
         return;
     }
     p.owned.push(t.id);
-    logTo(game, seat, `acquires the ${t.name} blueprint (${source})`);
+    logTo(game, seat, `acquires the ${t.name} factory card (${source})`);
 }
 function grantArtifact(game, seat, id, source) {
     const p = game.players[seat];
@@ -966,7 +966,7 @@ function brokerBuy(game, seat, techId, pay) {
         return { success: false, reason: `need ${cost} ${pay}` };
     p.res[pay] -= cost;
     p.owned.push(techId);
-    logTo(game, seat, `buys the ${t.name} blueprint for ${cost} ${pay}`);
+    logTo(game, seat, `buys the ${t.name} factory card for ${cost} ${pay}`);
     return { success: true };
 }
 function recruit(game, seat) {
@@ -1560,7 +1560,7 @@ function aiStation(game, seat) {
         else if (p.res[high] < 5)
             break;
     }
-    // convert surplus into crystal for L2 installs / blueprints
+    // convert surplus into crystal for L2 installs / factory cards
     for (let i = 0; i < 3; i++) {
         let high = "fuel";
         for (const r of BASE_RES)
